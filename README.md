@@ -1,148 +1,172 @@
-# MCN图表生成工具
+# Excel to Chart
 
-为MCN机构内部使用的数据可视化工具，支持导入Excel生成商务风格图表，一键导出为PPT插图。
+A professional data visualization tool for MCN agencies. Transform Excel files into business-style charts (line, bar, pie) with real-time editing. Export high-resolution images perfect for PPT presentations.
 
-## 功能特点
+为MCN机构打造的数据可视化工具，支持导入Excel生成商务风格图表，一键导出为PPT插图。
 
-- **一键启动** - 双击 `start.command` 即可运行，无需复杂配置
-- **Excel导入** - 支持 `.xlsx` 和 `.xls` 格式
-- **三种图表** - 折线面积图、柱状对比图、饼状分布图
-- **即时编辑** - 点击文字即可编辑标题、指标、总结
-- **高清导出** - 2倍分辨率导出，适合PPT使用
+## Features
 
-## 快速开始
+- **One-click Start** - Double-click `start.command` to run
+- **Excel Import** - Support `.xlsx` and `.xls` formats
+- **Three Chart Types** - Line-area, Bar-compare, Pie-distribution
+- **Real-time Editing** - Click to edit titles, metrics, and summaries
+- **HD Export** - 2x resolution export, perfect for PPT
+- **User Authentication** - Secure login system with invite-code registration
+- **Admin Dashboard** - Manage invite codes and view usage history
 
-### 1. 启动服务
+## Quick Start
 
-双击 `start.command` 文件（或在终端执行）
+### 1. Prerequisites
+
+- PHP 8.0+
+- MySQL 5.7+
+- Composer
+
+### 2. Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/linkinxiong/excel-to-chart.git
+cd excel-to-chart
+
+# Install dependencies
+composer install
+
+# Configure environment
+cp .env.example .env
+# Edit .env with your database credentials
+```
+
+### 3. Database Setup
+
+Create a MySQL database and import the schema:
+
+```sql
+CREATE DATABASE mcn_chart DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+The tables will be created automatically on first run, or you can run:
+
+```bash
+mysql -u root -p mcn_chart < database.sql
+```
+
+### 4. Start the Server
 
 ```bash
 ./start.command
 ```
 
-服务启动后会自动打开浏览器访问 `http://localhost:8080`
-
-### 2. 导入数据
-
-点击 **「📁 导入Excel」** 按钮，选择Excel文件
-
-### 3. 切换图表
-
-通过顶部下拉菜单切换图表类型
-
-### 4. 编辑内容
-
-直接点击以下区域进行编辑：
-- 主标题
-- 右侧指标卡片（年份、数值）
-- 底部分析总结
-
-### 5. 导出图片
-
-点击 **「📷 导出图片」** 按钮，下载PNG图片
-
----
-
-## Excel数据格式建议
-
-推荐使用以下格式：
-
-| 月份 | 2024年单量 | 2025年单量 |
-|------|-----------|-----------|
-| 1月  | 0         | 0         |
-| 2月  | 0         | 0         |
-| ...  | ...       | ...       |
-| 12月 | 5         | 8         |
-
-**说明：**
-- 第一行作为列名（系列名称）
-- 第一列作为标签（月份/类别）
-- 后续列为各系列的数据值
-
----
-
-## 系统要求
-
-- **操作系统**: macOS
-- **PHP**: 8.0+ (macOS自带)
-- **Composer**: 首次运行需要安装依赖
-
-### 安装Composer（如未安装）
+Or manually:
 
 ```bash
-brew install composer
+php -S localhost:8080 -t . router.php
 ```
 
-或访问 [https://getcomposer.org/](https://getcomposer.org/)
+### 5. Login
 
----
+Default admin account:
+- **Username**: `admin`
+- **Password**: `sk84fun`
 
-## 目录结构
+## User Guide
+
+### Admin Functions
+
+1. **Create Invite Codes**
+   - Login as admin
+   - Go to Admin Dashboard
+   - Set usage limit and expiration (default 7 days, max 365 days)
+   - Generate invite codes for new users
+
+2. **Manage Invite Codes**
+   - View all codes and their status
+   - Enable/disable codes
+   - View registration history
+
+### Regular Users
+
+1. Register with a valid invite code
+2. Login to access the chart generator
+3. Import Excel data
+4. Edit charts in real-time
+5. Export as PNG for presentations
+
+## Excel Data Format
+
+Recommended format:
+
+| Month | 2024 Sales | 2025 Sales |
+|-------|------------|------------|
+| Jan   | 0          | 0          |
+| Feb   | 0          | 0          |
+| ...   | ...        | ...        |
+| Dec   | 5          | 8          |
+
+- First row: column headers (series names)
+- First column: labels (months/categories)
+- Remaining columns: data values
+
+## Project Structure
 
 ```
-yuqingmei/
-├── public/              # Web根目录
-│   ├── index.html       # 主页面
+excel-to-chart/
+├── public/
+│   ├── index.html        # Main application
+│   ├── login.html        # Login/Register page
+│   ├── admin.html        # Admin dashboard
 │   ├── css/
-│   │   └── style.css    # 商务风格样式
-│   ├── js/
-│   │   ├── app.js       # 主入口
-│   │   ├── chart.js     # 图表渲染
-│   │   ├── editor.js    # 文字编辑
-│   │   └── lib/         # 第三方库
-│   └── uploads/         # 临时上传目录
+│   │   └── style.css
+│   └── js/
+│       ├── app.js
+│       ├── chart.js
+│       └── editor.js
 │
-├── backend/             # 后端PHP
-│   ├── upload.php       # 文件上传
-│   ├── parse.php        # Excel解析
-│   └── config.php       # 配置
+├── backend/
+│   ├── config.php        # Configuration (reads from .env)
+│   ├── auth.php          # Authentication API
+│   ├── invite.php        # Invite code API
+│   ├── upload.php        # File upload handler
+│   ├── parse.php         # Excel parser
+│   └── src/
+│       └── Database.php  # Database connection class
 │
-├── templates/           # 图表模板配置
-├── vendor/              # Composer依赖
-├── start.command        # ⭐ 一键启动脚本
-└── README.md            # 本文件
+├── templates/            # Chart templates
+├── .env.example          # Environment template
+├── .gitignore
+├── composer.json
+└── start.command         # One-click startup
 ```
 
----
+## Tech Stack
 
-## 停止服务
+| Module | Technology |
+|--------|------------|
+| Chart Library | ECharts 5.4 |
+| Screenshot Export | html2canvas 1.4 |
+| Backend | PHP 8.x |
+| Database | MySQL 5.7+ |
+| Excel Parser | PhpSpreadsheet 1.29 |
+| Frontend | Vanilla JavaScript |
+| Auth | PHP Session |
 
-关闭启动命令的终端窗口即可停止服务。
+## Configuration
 
----
+Edit `.env` file:
 
-## 常见问题
-
-### Q: 提示「依赖未安装」？
-
-A: 打开终端，进入项目目录，执行：
-
-```bash
-composer install
+```env
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_NAME=mcn_chart
+DB_USER=your_username
+DB_PASS=your_password
 ```
 
-### Q: 上传文件提示失败？
+## License
 
-A: 检查 `public/uploads/` 目录是否有写入权限。
+MIT License
 
-### Q: 图表不显示？
+## Version History
 
-A: 打开浏览器开发者工具（F12）查看控制台错误信息。
-
----
-
-## 技术栈
-
-| 模块 | 技术 |
-|------|------|
-| 图表库 | ECharts 5.4 |
-| 截图导出 | html2canvas 1.4 |
-| 后端 | PHP 8.x + 内置服务器 |
-| Excel解析 | PhpSpreadsheet 1.29 |
-| 前端 | 原生 JavaScript |
-
----
-
-## 版本历史
-
-- **v1.0.0** - 初始版本，支持基础图表生成和导出
+- **v1.1.0** - Added user authentication and invite code system
+- **v1.0.0** - Initial release with basic chart generation
