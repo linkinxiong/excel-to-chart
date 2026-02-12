@@ -1,0 +1,41 @@
+{
+    "type": "bar",
+    "title": "柱状对比图",
+    "option": {
+        "grid": {
+            "left": "5%",
+            "right": "5%",
+            "top": "10%",
+            "bottom": "15%",
+            "containLabel": true
+        },
+        "tooltip": {
+            "trigger": "axis",
+            "axisPointer": {
+                "type": "shadow"
+            }
+        },
+        "legend": {
+            "data": [],
+            "top": "0%",
+            "textStyle": {
+                "fontSize": 14
+            }
+        },
+        "xAxis": {
+            "type": "category",
+            "data": [],
+            "axisLabel": {
+                "fontSize": 12
+            }
+        },
+        "yAxis": {
+            "type": "value",
+            "axisLabel": {
+                "fontSize": 12
+            }
+        },
+        "series": []
+    },
+    "colors": ["#2E75B6", "#F0A020", "#C8102E", "#28A745", "#6C63FF"]
+}

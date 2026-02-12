@@ -1,0 +1,27 @@
+{
+    "type": "pie",
+    "title": "饼状分布图",
+    "option": {
+        "grid": {
+            "left": "5%",
+            "right": "5%",
+            "top": "5%",
+            "bottom": "5%",
+            "containLabel": true
+        },
+        "tooltip": {
+            "trigger": "item",
+            "formatter": "{b}: {c} ({d}%)"
+        },
+        "legend": {
+            "orient": "vertical",
+            "left": "left",
+            "top": "center",
+            "textStyle": {
+                "fontSize": 13
+            }
+        },
+        "series": []
+    },
+    "colors": ["#2E75B6", "#F0A020", "#C8102E", "#28A745", "#6C63FF", "#FFC107", "#00BCD4"]
+}

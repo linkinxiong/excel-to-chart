@@ -1,0 +1,665 @@
+/* ==================== 全局样式 ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-red: #C8102E;
+    --blue-2024: #2E75B6;
+    --orange-2025: #F0A020;
+    --bg-white: #FFFFFF;
+    --text-black: #000000;
+    --gray-light: #F5F5F5;
+    --gray-border: #E0E0E0;
+    --gray-text: #666666;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--gray-light);
+    color: var(--text-black);
+    min-height: 100vh;
+}
+
+/* ==================== 顶部导航栏 ==================== */
+.header {
+    background: var(--bg-white);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-left .logo {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-red);
+}
+
+.header-right {
+    display: flex;
+    gap: 12px;
+}
+
+/* ==================== 按钮样式 ==================== */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: var(--primary-red);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #B00D28;
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--text-black);
+    border: 1px solid var(--gray-border);
+}
+
+.btn-secondary:hover {
+    background: var(--gray-light);
+}
+
+.btn-success {
+    background: #28A745;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #218838;
+}
+
+select.btn-secondary {
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    appearance: none;
+    padding-right: 36px;
+}
+
+.toggle-btn {
+    cursor: pointer;
+    user-select: none;
+}
+
+.toggle-btn input[type="checkbox"] {
+    display: none;
+}
+
+.toggle-btn input[type="checkbox"]:checked + span {
+    opacity: 1;
+}
+
+.toggle-btn input[type="checkbox"]:not(:checked) + span {
+    opacity: 0.5;
+}
+
+/* ==================== 主内容区 ==================== */
+.main-content {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ==================== 图表容器 ==================== */
+.chart-container {
+    background: var(--bg-white);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+}
+
+/* ==================== 主标题 ==================== */
+.main-title {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 32px;
+    color: var(--text-black);
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.main-title:focus,
+.main-title:hover {
+    outline: none;
+    background: var(--gray-light);
+}
+
+.main-title:empty:before {
+    content: attr(data-placeholder);
+    color: #999;
+}
+
+/* ==================== 图表主体 ==================== */
+.chart-body {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.chart-area {
+    flex: 1;
+    min-width: 0;
+}
+
+.echart-container {
+    width: 100%;
+    height: 400px;
+}
+
+/* ==================== 右侧指标区 ==================== */
+.metrics-area {
+    flex: 0 0 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.metrics-area.hidden {
+    display: none;
+}
+
+/* 当右侧隐藏时，图表区域居中加宽 */
+.chart-body.no-metrics .chart-area {
+    flex: 1;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.metrics-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ========== PPT风格主题 ========== */
+
+/* 无忧风格 - 精致红白设计 */
+.chart-container.theme-default .metric-card {
+    background: white;
+    color: #333;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #E85D75;
+    position: relative;
+}
+
+.chart-container.theme-default .metric-card::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 8px;
+    height: 8px;
+    background: #E85D75;
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+.chart-container.theme-default .metric-card:nth-child(2) {
+    border-left-color: #FF8A9B;
+}
+
+.chart-container.theme-default .metric-card:nth-child(2)::after {
+    background: #FF8A9B;
+}
+
+.chart-container.theme-default .metric-year {
+    color: #C8102E;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.chart-container.theme-default .metric-label {
+    color: #666;
+    font-size: 14px;
+}
+
+/* 简约白风 */
+.chart-container.theme-minimal .metric-card {
+    background: white;
+    color: var(--text-black);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid var(--blue-2024);
+}
+
+.chart-container.theme-minimal .metric-card:nth-child(2) {
+    border-left-color: var(--orange-2025);
+}
+
+/* 商务蓝风 */
+.chart-container.theme-business .metric-card {
+    background: linear-gradient(180deg, #F8FAFB 0%, #EDF2F7 100%);
+    color: #2C3E50;
+    padding: 20px;
+    border-radius: 4px;
+    border: 1px solid #E1E8ED;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.chart-container.theme-business .metric-card:nth-child(2) {
+    background: linear-gradient(180deg, #FFFBF5 0%, #FFF4E6 100%);
+    border-color: #F0A020;
+}
+
+/* 现代扁平 */
+.chart-container.theme-flat .metric-card {
+    background: var(--blue-2024);
+    color: white;
+    padding: 18px;
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.chart-container.theme-flat .metric-card:nth-child(2) {
+    background: var(--orange-2025);
+}
+
+/* 高端黑金 */
+.chart-container.theme-luxury .metric-card {
+    background: linear-gradient(135deg, #2C3E50 0%, #1A252F 100%);
+    color: #D4AF37;
+    padding: 22px;
+    border-radius: 8px;
+    border: 1px solid #D4AF37;
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
+}
+
+.chart-container.theme-luxury .metric-card:nth-child(2) {
+    background: linear-gradient(135deg, #1A252F 0%, #0D1318 100%);
+    border-color: #C8102E;
+}
+
+/* 通用卡片样式 */
+.metric-card {
+    transition: all 0.3s ease;
+}
+
+.metric-year {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.metric-label {
+    font-size: 14px;
+    opacity: 0.9;
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+/* 主题可编辑元素颜色调整 */
+.chart-container.theme-minimal [contenteditable="true"]:empty:before,
+.chart-container.theme-business [contenteditable="true"]:empty:before,
+.chart-container.theme-default [contenteditable="true"]:empty:before {
+    color: #999;
+}
+
+.chart-container.theme-luxury [contenteditable="true"]:empty:before {
+    color: rgba(212, 175, 55, 0.5);
+}
+
+/* 可编辑样式 */
+[contenteditable="true"] {
+    outline: none;
+    transition: background 0.2s;
+}
+
+/* 白底主题的编辑样式 */
+.chart-container.theme-default [contenteditable="true"]:hover,
+.chart-container.theme-default [contenteditable="true"]:focus,
+.chart-container.theme-minimal [contenteditable="true"]:hover,
+.chart-container.theme-minimal [contenteditable="true"]:focus,
+.chart-container.theme-business [contenteditable="true"]:hover,
+.chart-container.theme-business [contenteditable="true"]:focus {
+    background: #F5F5F5;
+    border-radius: 4px;
+}
+
+/* 红底/黑底主题的编辑样式 */
+[contenteditable="true"]:hover,
+[contenteditable="true"]:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+
+/* 空内容时显示占位符 */
+[contenteditable="true"]:empty:before {
+    content: attr(data-placeholder);
+}
+
+/* ==================== 底部分析总结区 ==================== */
+
+/* 无忧风格 */
+.chart-container.theme-default .summary-section {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #E85D75;
+    position: relative;
+}
+
+.chart-container.theme-default .summary-section::after {
+    content: '';
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, #E85D75 0%, transparent 100%);
+}
+
+.chart-container.theme-default .summary-title {
+    color: #C8102E;
+}
+
+.chart-container.theme-default .summary-content {
+    color: #333;
+}
+
+/* 简约白风 */
+.chart-container.theme-minimal .summary-section {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid var(--blue-2024);
+}
+
+.chart-container.theme-minimal .summary-title {
+    color: var(--blue-2024);
+}
+
+/* 商务蓝风 */
+.chart-container.theme-business .summary-section {
+    background: linear-gradient(180deg, #F8FAFB 0%, #EDF2F7 100%);
+    border-radius: 4px;
+    padding: 20px 24px;
+    border: 1px solid #E1E8ED;
+    border-left: none;
+    position: relative;
+}
+
+.chart-container.theme-business .summary-section::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--blue-2024) 0%, var(--blue-2024) 100%);
+}
+
+/* 现代扁平 */
+.chart-container.theme-flat .summary-section {
+    background: white;
+    border-radius: 6px;
+    padding: 20px;
+    border: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.chart-container.theme-flat .summary-title {
+    color: var(--blue-2024);
+    border-bottom: 2px solid var(--blue-2024);
+    padding-bottom: 8px;
+    display: inline-block;
+}
+
+/* 高端黑金 */
+.chart-container.theme-luxury .summary-section {
+    background: linear-gradient(135deg, #2C3E50 0%, #1A252F 100%);
+    border-radius: 8px;
+    padding: 24px;
+    border: 1px solid #D4AF37;
+    color: #D4AF37;
+}
+
+.chart-container.theme-luxury .summary-title {
+    color: #D4AF37;
+}
+
+.chart-container.theme-luxury .summary-content {
+    color: #D4AF37;
+}
+
+.chart-container.theme-luxury .summary-content:empty:before {
+    color: rgba(212, 175, 55, 0.4);
+}
+
+/* 通用样式 */
+.summary-section {
+    transition: all 0.3s ease;
+}
+
+.summary-section.hidden {
+    display: none;
+}
+
+.summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.summary-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-black);
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.summary-title:empty:before {
+    content: attr(data-placeholder);
+    color: #999;
+}
+
+.summary-title:focus,
+.summary-title:hover {
+    outline: none;
+    background: var(--gray-light);
+}
+
+.edit-hint {
+    font-size: 12px;
+    color: var(--gray-text);
+    opacity: 0.7;
+}
+
+/* 导出模式：隐藏编辑提示 */
+body.exporting .edit-hint {
+    display: none !important;
+}
+
+.summary-content {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-black);
+    padding: 12px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.summary-content:focus,
+.summary-content:hover {
+    background: white;
+    outline: none;
+}
+
+.summary-content:empty:before {
+    content: attr(data-placeholder);
+    color: #999;
+}
+
+/* ==================== 加载动画 ==================== */
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.loading.hidden {
+    display: none;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    color: white;
+    margin-top: 16px;
+    font-size: 16px;
+}
+
+/* ==================== 提示消息 ==================== */
+.toast {
+    position: fixed;
+    top: 80px;
+    right: 24px;
+    background: #333;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+    animation: slideIn 0.3s ease;
+}
+
+.toast.hidden {
+    display: none;
+}
+
+.toast.success {
+    background: #28A745;
+}
+
+.toast.error {
+    background: #DC3545;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 1024px) {
+    .chart-body {
+        flex-direction: column;
+    }
+
+    .chart-area {
+        flex: none;
+        width: 100%;
+    }
+
+    .metrics-container {
+        flex-direction: row;
+    }
+
+    .metric-card {
+        flex: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .header-right {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .metrics-container {
+        flex-direction: column;
+    }
+}
+
+/* ==================== 用户区域 ==================== */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 16px;
+    padding-right: 16px;
+    border-right: 1px solid var(--gray-border);
+}
+
+.user-display {
+    font-size: 14px;
+    color: var(--gray-text);
+    font-weight: 500;
+}
+
+.user-display::before {
+    content: '👤 ';
+}

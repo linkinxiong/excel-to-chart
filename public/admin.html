@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - MCN数据报告生成器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #C8102E 0%, #a00d24 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(200, 16, 46, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .btn-danger {
+            background: #ff4d4f;
+            color: white;
+        }
+
+        .btn-success {
+            background: #52c41a;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #C8102E;
+            box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        th {
+            background: #fafafa;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        td {
+            color: #666;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #fafafa;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-available {
+            background: #f6ffed;
+            color: #52c41a;
+        }
+
+        .status-used {
+            background: #fff2e8;
+            color: #fa8c16;
+        }
+
+        .status-expired {
+            background: #fff1f0;
+            color: #ff4d4f;
+        }
+
+        .status-disabled {
+            background: #f5f5f5;
+            color: #999;
+        }
+
+        .code-text {
+            font-family: 'Monaco', 'Menlo', monospace;
+            background: #f5f5f5;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow: auto;
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>管理后台 - MCN数据报告生成器</h1>
+        <div class="header-right">
+            <span class="user-info" id="userInfo"></span>
+            <button class="btn btn-secondary btn-sm" onclick="goHome()">返回首页</button>
+            <button class="btn btn-secondary btn-sm" onclick="logout()">退出登录</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 创建邀请码 -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">创建邀请码</h2>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>可使用次数</label>
+                        <input type="number" id="maxUses" value="1" min="1" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label>有效期（天）</label>
+                        <input type="number" id="expireDays" value="7" min="1" max="365">
+                    </div>
+                    <button class="btn btn-primary" onclick="createCode()">生成邀请码</button>
+                </div>
+                <p style="margin-top: 12px; font-size: 13px; color: #999;">
+                    提示：有效期最长可设置365天，默认7天
+                </p>
+            </div>
+        </div>
+
+        <!-- 邀请码列表 -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">邀请码列表</h2>
+                <button class="btn btn-secondary btn-sm" onclick="loadCodes()">刷新</button>
+            </div>
+            <div class="card-body">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>邀请码</th>
+                            <th>使用情况</th>
+                            <th>有效期</th>
+                            <th>创建时间</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="codesTable">
+                        <tr>
+                            <td colspan="6" class="empty-state">加载中...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 使用记录 -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">使用记录</h2>
+                <button class="btn btn-secondary btn-sm" onclick="loadLogs()">刷新</button>
+            </div>
+            <div class="card-body">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>邀请码</th>
+                            <th>注册用户</th>
+                            <th>使用时间</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logsTable">
+                        <tr>
+                            <td colspan="3" class="empty-state">加载中...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 使用记录弹窗 -->
+    <div class="modal" id="logsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">使用记录</h3>
+                <button class="modal-close" onclick="closeLogsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>注册用户</th>
+                            <th>使用时间</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modalLogsTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 检查登录状态和管理员权限
+        async function checkAuth() {
+            try {
+                const res = await fetch('/backend/auth.php?action=check', { credentials: 'include' });
+                const data = await res.json();
+
+                if (!data.success || !data.data.logged_in) {
+                    window.location.href = '/public/login.html';
+                    return false;
+                }
+
+                if (data.data.user.role !== 'admin') {
+                    alert('需要管理员权限');
+                    window.location.href = '/public/index.html';
+                    return false;
+                }
+
+                document.getElementById('userInfo').textContent = data.data.user.username;
+                return true;
+            } catch (err) {
+                window.location.href = '/public/login.html';
+                return false;
+            }
+        }
+
+        // 创建邀请码
+        async function createCode() {
+            const maxUses = document.getElementById('maxUses').value;
+            const expireDays = document.getElementById('expireDays').value;
+
+            try {
+                const res = await fetch('/backend/invite.php?action=create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ max_uses: parseInt(maxUses), expire_days: parseInt(expireDays) })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    alert('邀请码创建成功：' + data.data.code);
+                    loadCodes();
+                } else {
+                    alert(data.message || '创建失败');
+                }
+            } catch (err) {
+                alert('网络错误');
+            }
+        }
+
+        // 加载邀请码列表
+        async function loadCodes() {
+            try {
+                const res = await fetch('/backend/invite.php?action=list', { credentials: 'include' });
+                const data = await res.json();
+
+                if (data.success) {
+                    renderCodes(data.data.codes);
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // 渲染邀请码列表
+        function renderCodes(codes) {
+            const tbody = document.getElementById('codesTable');
+
+            if (!codes || codes.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty-state">暂无邀请码</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = codes.map(code => {
+                let statusClass = 'status-available';
+                if (!code.is_active) statusClass = 'status-disabled';
+                else if (code.is_expired) statusClass = 'status-expired';
+                else if (code.is_used_up) statusClass = 'status-used';
+
+                return `
+                    <tr>
+                        <td><span class="code-text">${code.code}</span></td>
+                        <td>${code.used_count} / ${code.max_uses}</td>
+                        <td>${code.expires_at}</td>
+                        <td>${code.created_at}</td>
+                        <td><span class="status-badge ${statusClass}">${code.status_text}</span></td>
+                        <td class="action-btns">
+                            <button class="btn btn-sm ${code.is_active ? 'btn-danger' : 'btn-success'}"
+                                    onclick="toggleCode(${code.id}, ${code.is_active})">
+                                ${code.is_active ? '禁用' : '启用'}
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="viewLogs(${code.id})">记录</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteCode(${code.id})">删除</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // 切换邀请码状态
+        async function toggleCode(id, currentStatus) {
+            try {
+                const res = await fetch('/backend/invite.php?action=toggle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ id })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    loadCodes();
+                } else {
+                    alert(data.message);
+                }
+            } catch (err) {
+                alert('操作失败');
+            }
+        }
+
+        // 删除邀请码
+        async function deleteCode(id) {
+            if (!confirm('确定删除这个邀请码吗？')) return;
+
+            try {
+                const res = await fetch('/backend/invite.php?action=delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ id })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    loadCodes();
+                } else {
+                    alert(data.message);
+                }
+            } catch (err) {
+                alert('删除失败');
+            }
+        }
+
+        // 查看使用记录
+        async function viewLogs(codeId) {
+            try {
+                const res = await fetch('/backend/invite.php?action=logs', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ code_id: codeId })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    const tbody = document.getElementById('modalLogsTable');
+                    if (data.data.logs.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="2" class="empty-state">暂无使用记录</td></tr>';
+                    } else {
+                        tbody.innerHTML = data.data.logs.map(log => `
+                            <tr>
+                                <td>${log.username}</td>
+                                <td>${log.used_at}</td>
+                            </tr>
+                        `).join('');
+                    }
+                    document.getElementById('logsModal').classList.add('show');
+                }
+            } catch (err) {
+                alert('加载失败');
+            }
+        }
+
+        // 加载所有使用记录
+        async function loadLogs() {
+            try {
+                const res = await fetch('/backend/invite.php?action=logs', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({})
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    const tbody = document.getElementById('logsTable');
+                    if (data.data.logs.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="3" class="empty-state">暂无使用记录</td></tr>';
+                    } else {
+                        tbody.innerHTML = data.data.logs.map(log => `
+                            <tr>
+                                <td><span class="code-text">${log.code}</span></td>
+                                <td>${log.username}</td>
+                                <td>${log.used_at}</td>
+                            </tr>
+                        `).join('');
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function closeLogsModal() {
+            document.getElementById('logsModal').classList.remove('show');
+        }
+
+        function goHome() {
+            window.location.href = '/public/index.html';
+        }
+
+        async function logout() {
+            await fetch('/backend/auth.php?action=logout', { credentials: 'include' });
+            window.location.href = '/public/login.html';
+        }
+
+        // 初始化
+        checkAuth().then(auth => {
+            if (auth) {
+                loadCodes();
+                loadLogs();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCN数据报告生成器</title>
+    <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-left">
+            <h1 class="logo">📊 MCN数据报告生成器</h1>
+        </div>
+        <div class="header-right">
+            <!-- 用户信息区域 -->
+            <div id="userArea" class="user-area" style="display: none;">
+                <span id="userDisplay" class="user-display"></span>
+                <a id="adminLink" href="/public/admin.html" class="btn btn-secondary" style="display: none;">管理后台</a>
+                <button id="logoutBtn" class="btn btn-secondary">退出</button>
+            </div>
+            <select id="chartType" class="btn btn-secondary">
+                <option value="line-area">折线面积图</option>
+                <option value="bar-compare">柱状对比图</option>
+                <option value="pie-distribution">饼状分布图</option>
+            </select>
+            <select id="themeSelect" class="btn btn-secondary">
+                <option value="default">无忧风格</option>
+                <option value="minimal">简约白风</option>
+                <option value="business">商务蓝风</option>
+                <option value="flat">现代扁平</option>
+                <option value="luxury">高端黑金</option>
+            </select>
+            <label class="btn btn-secondary toggle-btn">
+                <input type="checkbox" id="toggleMetrics" checked>
+                <span>📊 指标</span>
+            </label>
+            <label class="btn btn-secondary toggle-btn">
+                <input type="checkbox" id="toggleSummary" checked>
+                <span>📝 总结</span>
+            </label>
+            <label class="btn btn-primary">
+                <span>📁 导入Excel</span>
+                <input type="file" id="fileInput" accept=".xlsx,.xls" hidden>
+            </label>
+            <button id="exportBtn" class="btn btn-success">📷 导出图片</button>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content" id="captureArea">
+        <!-- 图表容器 -->
+        <div class="chart-container theme-default" id="chartContainer">
+            <!-- 主标题 -->
+            <div class="main-title" contenteditable="true" data-placeholder="输入标题...">
+                2024年vs2025年营收情况对比
+            </div>
+
+            <!-- 图表区域 -->
+            <div class="chart-body" id="chartBody">
+                <!-- 左侧图表 -->
+                <div class="chart-area">
+                    <div id="echartContainer" class="echart-container"></div>
+                </div>
+
+                <!-- 右侧指标区 -->
+                <div class="metrics-area" id="metricsArea">
+                    <div class="metrics-container" id="metricsContainer">
+                        <div class="metric-card">
+                            <div class="metric-year" contenteditable="true" data-placeholder="这里填写标题">这里填写标题</div>
+                            <div class="metric-label"><span contenteditable="true" data-placeholder="这里填写内容">这里填写内容</span></div>
+                            <div class="metric-label"><span contenteditable="true" data-placeholder="这里填写补充内容">这里填写补充内容</span></div>
+                        </div>
+                        <div class="metric-card metric-trend">
+                            <div class="trend-icon" contenteditable="true" data-placeholder="这里是总结内容">这里是总结内容</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部分析总结区 -->
+            <div class="summary-section" id="summarySection">
+                <div class="summary-header">
+                    <span class="summary-title" contenteditable="true" data-placeholder="输入标题...">分析总结</span>
+                </div>
+                <div class="summary-content" contenteditable="true" data-placeholder="输入分析总结...">
+                    1. 营收对比分析：2025年实际营收1639w，与目标2000w存在差距。<br>
+                    2. 达人掉量情况：主要在Q2季度出现掉量。<br>
+                    3. 改进建议：加强新人扶持和老达人的复购激励。
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 加载提示 -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <div class="loading-text">正在处理...</div>
+    </div>
+
+    <!-- 提示消息 -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- 引入JS库 -->
+    <script src="/public/js/lib/echarts.min.js"></script>
+    <script src="/public/js/lib/html2canvas.min.js"></script>
+    <script src="/public/js/app.js"></script>
+    <script src="/public/js/chart.js"></script>
+    <script src="/public/js/editor.js"></script>
+
+    <!-- 登录验证 -->
+    <script>
+        (function() {
+            // 检查登录状态
+            fetch('/backend/auth.php?action=check', { credentials: 'include' })
+                .then(res => res.json())
+                .then(data => {
+                    if (!data.success || !data.data.logged_in) {
+                        window.location.href = '/public/login.html';
+                        return;
+                    }
+
+                    const user = data.data.user;
+                    document.getElementById('userArea').style.display = 'flex';
+                    document.getElementById('userDisplay').textContent = user.username;
+
+                    // 管理员显示后台入口
+                    if (user.role === 'admin') {
+                        document.getElementById('adminLink').style.display = 'inline-block';
+                    }
+                })
+                .catch(() => {
+                    window.location.href = '/public/login.html';
+                });
+
+            // 退出登录
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                fetch('/backend/auth.php?action=logout', { credentials: 'include' })
+                    .then(() => {
+                        window.location.href = '/public/login.html';
+                    });
+            });
+        })();
+    </script>
+</body>
+</html>

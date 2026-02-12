@@ -1,0 +1,14 @@
+{
+    "name": "yuqingmei/mcn-chart-generator",
+    "description": "MCN图表生成工具 - 导入Excel生成商务风格图表",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "phpoffice/phpspreadsheet": "^1.29"
+    },
+    "autoload": {
+        "psr-4": {
+            "MCN\\": "backend/src/"
+        }
+    }
+}
