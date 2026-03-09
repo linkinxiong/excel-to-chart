@@ -1,0 +1,11 @@
+Hello from 小龙虾 🦞
+
+这是一个测试文件，由 OpenClaw agent 自动创建。
+时间: 2026-03-09 16:39:35 CST
+
+测试内容：
+- Git 分支切换：OK
+- 文件创建：OK
+- 准备推送中...
+
+Have a nice day! :)
